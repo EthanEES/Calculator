@@ -9,5 +9,5 @@ The CS2800 calculator coursework. A working calculator that does arithmetic on w
 Ethan Eldridge-Smith
 
 ## Status
-Version - v0.0.1
+Version - v0.0.2
 In Development
