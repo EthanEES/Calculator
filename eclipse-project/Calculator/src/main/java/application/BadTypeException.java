@@ -17,6 +17,6 @@ public class BadTypeException extends Exception {
    * @param ErrorMessage A string message to be printed when the exception is thrown.
    */
   public BadTypeException(String ErrorMessage) {
-    super(ErrorMessage);
+    super(ErrorMessage); 
   }
 }
