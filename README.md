@@ -2,5 +2,12 @@
 
 This repository has been created to store your CS2800 work.
 
-You may edit it as you like, but please do not remove the default topics or the project members list. These need to stay as currently defined in order for your lecturer to be able to find and mark your work.
+## Description
+The CS2800 calculator coursework. A working calculator that does arithmetic on whole numbers using both Reverse Polish and Standard notation.
 
+## Author
+Ethan Eldridge-Smith
+
+## Status
+Version - v0.0.1
+In Development
