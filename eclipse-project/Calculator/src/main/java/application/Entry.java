@@ -126,13 +126,16 @@ public class Entry {
    */
   @Override
   public boolean equals(Object obj) {
-    if (this == obj) // checks if the current object is equal to the passed object.
-      return true;
-    if (obj == null)
-      return false;
-    if (getClass() != obj.getClass()) // checks if the 2 objects are not from the same class, if not
-                                      // then they cannot be equal.
-      return false;
+    if (this == obj) { // checks if the current object is equal to the passed object.
+      return true; 
+    }
+    if (obj == null) {
+      return false; 
+    }
+    if (getClass() != obj.getClass()) { // checks if the 2 objects are not from the same class, 
+      // if not then they cannot be equal.
+      return false; 
+    }
     Entry other = (Entry) obj;
     return Objects.equals(str, other.str) && type == other.type;
   }

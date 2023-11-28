@@ -13,7 +13,7 @@ public class Stack {
 
   private int size = 0; // Variable to keep track of the size of the array during operations.
   private ArrayList<Entry> list = new ArrayList<Entry>(); // ArrayList used as the stack to hold the
-                                                          // entrys the user inputs.
+  // entrys the user inputs.
 
   /**
    * The size method fetches the size of the current stack.
@@ -56,14 +56,14 @@ public class Stack {
    * @throws EmptyStackException if the stack is empty.
    */
   public Entry pop() throws EmptyStackException {
-    Entry ElementToGo = this.top(); // Holds the value to be popped from the stack.
+    final Entry elementToGo = this.top(); // Holds the value to be popped from the stack.
     if (this.size == 0) { // Checks if the size of the stack is 0, and throws an exception if so.
       throw new EmptyStackException("Stack is Empty");
     }
 
     this.size -= 1;
     list.remove(size); // Removes the top element off the stack.
-    return ElementToGo; // Returns the value that was removed from the stack.
+    return elementToGo; // Returns the value that was removed from the stack.
   }
 
   /**
