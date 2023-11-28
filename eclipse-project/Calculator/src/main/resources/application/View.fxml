@@ -11,37 +11,52 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<GridPane prefHeight="164.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.CalcView">
+<GridPane prefHeight="310.0" prefWidth="588.0" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 200%, repeat, B95F89 10%, aqua 75%); -fx-border-width: 3; -fx-border-color: black;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.CalcView">
   <columnConstraints>
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="94.0" minWidth="10.0" prefWidth="100.0" />
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="94.0" minWidth="10.0" prefWidth="54.0" />
     <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="10.0" />
+      <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="100.0" />
   </columnConstraints>
   <rowConstraints>
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <TextField id="inputField" fx:id="inputField" prefHeight="26.0" GridPane.columnIndex="1" />
-      <TextField id="totalField" fx:id="totalField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-      <Button id="calcButton" fx:id="calcButton" disable="true" lineSpacing="2.0" minHeight="-Infinity" mnemonicParsing="false" prefHeight="38.0" prefWidth="164.0" text="Calculate" textFill="RED" GridPane.columnSpan="2147483647" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+      <TextField id="inputField" fx:id="inputField" prefHeight="26.0" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+      <TextField id="totalField" fx:id="totalField" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+      <Button id="calcButton" fx:id="calcButton" disable="true" lineSpacing="2.0" maxWidth="1.0E15" minHeight="-Infinity" mnemonicParsing="false" prefHeight="38.0" prefWidth="358.0" text="Calculate" textFill="#b95f89" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4">
          <font>
             <Font size="20.0" />
          </font></Button>
-      <Label text="Input:" GridPane.halignment="RIGHT" />
-      <Label text="Answer:" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
-      <FlowPane alignment="CENTER" GridPane.columnSpan="2" GridPane.rowIndex="2">
+      <Text fill="#c4e0f9" strokeType="OUTSIDE" strokeWidth="0.0" text="CS2800 Calculator App" underline="true" GridPane.columnIndex="2" GridPane.halignment="CENTER">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Text>
+      <Label text="Input:" textFill="#c4e0f9" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font></Label>
+      <Label text="Answer:" textFill="#c4e0f9" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font></Label>
+      <FlowPane alignment="CENTER" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="3">
          <children>
             <ButtonBar prefHeight="40.0">
               <buttons>
-                  <ToggleButton fx:id="revPolishCalculatorButton" alignment="CENTER_LEFT" contentDisplay="CENTER" mnemonicParsing="false" selected="true" text="Reverse Polish">
+                  <ToggleButton fx:id="infixCalculatorButton" disable="true" mnemonicParsing="false" text="Standard" textFill="#b95f89">
                      <toggleGroup>
                         <ToggleGroup fx:id="type" />
-                     </toggleGroup>
-                  </ToggleButton>
-                  <ToggleButton fx:id="infixCalculatorButton" disable="true" mnemonicParsing="false" text="Standard" toggleGroup="$type" />
+                     </toggleGroup></ToggleButton>
+                  <ToggleButton fx:id="revPolishCalculatorButton" alignment="CENTER_LEFT" contentDisplay="CENTER" mnemonicParsing="false" selected="true" text="Reverse Polish" textFill="#b95f89" toggleGroup="$type" />
               </buttons>
             </ButtonBar>
          </children>
