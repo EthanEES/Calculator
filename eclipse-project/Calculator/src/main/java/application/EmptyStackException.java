@@ -15,9 +15,9 @@ public class EmptyStackException extends Exception {
   /**
    * Constructs the exception taking in a string message to be printed when the exception is thrown.
    * 
-   * @param ErrorMessage A string message to be printed when the exception is thrown.
+   * @param errorMessage A string message to be printed when the exception is thrown.
    */
-  public EmptyStackException(String ErrorMessage) {
-    super(ErrorMessage);
+  public EmptyStackException(String errorMessage) {
+    super(errorMessage);
   }
 }
