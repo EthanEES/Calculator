@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-class MainTests {
+class StackTests {
 
   @Test // Test 1 (Testing the constructor of the Entry class for the Number variable and its
         // getter)

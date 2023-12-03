@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 /**
  * This class is a Stack that will hold a variety of entries for the calculator.
- * 
  * @author Ethan Eldridge-Smith
  * 
  * 
@@ -17,7 +16,6 @@ public class Stack {
 
   /**
    * The size method fetches the size of the current stack.
-   * 
    * @return Returns the size of the stack as an integer.
    */
   public int size() {
@@ -26,7 +24,6 @@ public class Stack {
 
   /**
    * The push method is used to add an item to the stack.
-   * 
    * @param e An Entry to be added to the stack.
    */
   public void push(Entry e) {
@@ -36,7 +33,6 @@ public class Stack {
 
   /**
    * The top method is used to fetch the top value of the stack.
-   * 
    * @return Returns the top value of the stack.
    * @throws EmptyStackException if the stack is empty.
    */
@@ -51,7 +47,6 @@ public class Stack {
 
   /**
    * The pop method removes the top item of the stack and updates its size.
-   * 
    * @return Returns the element that is removed from the stack.
    * @throws EmptyStackException if the stack is empty.
    */
@@ -68,7 +63,6 @@ public class Stack {
 
   /**
    * Overrides the tostring function to print the stack in order, last to first.
-   * 
    * @return Returns a string containing all the elements of the stack.
    */
   @Override
