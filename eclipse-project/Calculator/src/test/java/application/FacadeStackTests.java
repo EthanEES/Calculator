@@ -26,5 +26,20 @@ class FacadeStackTests {
 
   }
 
+  @Test // Test 3 (Testing the constructor of the Op Stack class)
+  void testOpStackConstructor() {
+    OpStack opStack = new OpStack();
+    assertNotNull(opStack);
+  }
+
+  @Test // Test 4
+  void testOpStackPush() throws EmptyStackException{
+    OpStack opStack = new OpStack();
+    opStack.push(Symbol.DIVIDE);
+    Entry e = new Entry(Symbol.DIVIDE);
+    assertEquals(e, opStack.opStack.top());
+
+  }
+
 
 }
