@@ -1,7 +1,5 @@
 package application;
 
-import java.util.function.Consumer;
-
 /**
  * The controller that sits between the calculator model that does actual evaluation and the view
  * that is the part the user interfaces with.
@@ -9,7 +7,7 @@ import java.util.function.Consumer;
 public class CalcController {
   private CalcModel Model;
   private ViewInterface View;
-  private Boolean isInFix;
+  private Boolean isInFix = false;
 
   public CalcController(CalcModel model, ViewInterface view) {
     Model = model;
@@ -22,15 +20,20 @@ public class CalcController {
       }
     });
 
-    View.addTypeObserver(expressionTypeChange());
+    View.addTypeObserver(this::expressionTypeChange);
   }
 
-  private Consumer<OpType> expressionTypeChange() {
-    return null;
+  private void expressionTypeChange(OpType e) {
+    if(e == OpType.STANDARD){
+      this.isInFix = true; 
+    }
+    else{
+      this.isInFix = false;
+    }
   }
 
   public void calculate() throws InvalidExpression{
-    Model.evaluate(View.getExpression(), isInFix);
+    View.setAnswer(Float.toString(Model.evaluate(View.getExpression(), isInFix)));
   }
 
 }
