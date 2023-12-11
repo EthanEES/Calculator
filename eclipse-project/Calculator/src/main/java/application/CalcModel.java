@@ -11,12 +11,17 @@ public class CalcModel implements Calculator {
   public float evaluate(String expression, Boolean infix) throws InvalidExpression {
 
     if (infix == true){
-      return standard.evaluate(expression);
+      float result = standard.evaluate(expression);
+      standard = new StandardCalc();
+      return result;
     }
     else{
-      return revPolish.evaluate(expression);
+      float result = revPolish.evaluate(expression);
+      revPolish = new RevPolishCalc();
+      return result;
 
     }
+    
 
   }
 
