@@ -38,7 +38,8 @@ public class RevPolishCalc {
                             break;
                     }
                 } catch (BadTypeException | EmptyStackException e) {
-                    // TODO: handle exception
+                    System.out.println("ssr");
+                    break;
                 }
                 
             }
@@ -48,8 +49,7 @@ public class RevPolishCalc {
         try {
             result = numStack.numStack.pop().getValue();
         } catch (BadTypeException | EmptyStackException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println("Error");
         }
 
         reader.close();
