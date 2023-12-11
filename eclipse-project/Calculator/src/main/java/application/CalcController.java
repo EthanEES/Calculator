@@ -23,7 +23,7 @@ public class CalcController {
     View.addTypeObserver(this::expressionTypeChange);
   }
 
-  private void expressionTypeChange(OpType e) {
+  public void expressionTypeChange(OpType e) {
     if(e == OpType.STANDARD){
       this.isInFix = true; 
     }
@@ -34,6 +34,11 @@ public class CalcController {
 
   public void calculate() throws InvalidExpression{
     View.setAnswer(Float.toString(Model.evaluate(View.getExpression(), isInFix)));
+  }
+  
+  
+  public Boolean getisInFix() {
+    return this.isInFix;
   }
 
 }
