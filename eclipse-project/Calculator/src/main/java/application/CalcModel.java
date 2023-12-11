@@ -10,20 +10,19 @@ public class CalcModel implements Calculator {
   @Override
   public float evaluate(String expression, Boolean infix) throws InvalidExpression {
 
-    if (infix == true){
+    if (infix == true) {
       float result = standard.evaluate(expression);
       standard = new StandardCalc();
       return result;
-    }
-    else{
+    } else {
       float result = revPolish.evaluate(expression);
       revPolish = new RevPolishCalc();
       return result;
 
     }
-    
+
 
   }
 
-  
+
 }
