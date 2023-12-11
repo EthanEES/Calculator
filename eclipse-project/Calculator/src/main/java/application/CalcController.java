@@ -5,12 +5,40 @@ package application;
  * that is the part the user interfaces with.
  */
 public class CalcController {
-  private CalcModel myModel;
-  private ViewInterface myView;
+  private CalcModel Model;
+  private ViewInterface View;
+  private Boolean isInFix = false;
 
-  private void handleCalculation() {}
+  public CalcController(CalcModel model, ViewInterface view) {
+    Model = model;
+    View = view;
+    View.addCalculateObserver(() -> {
+      try {
+        calculate();
+      } catch (InvalidExpression e) {
+        System.out.println("Error");
+      }
+    });
 
-  private void handleTypeChange() {}
+    View.addTypeObserver(this::expressionTypeChange);
+  }
 
-  CalcController(CalcModel model, ViewInterface view) {}
+  public void expressionTypeChange(OpType e) {
+    if(e == OpType.STANDARD){
+      this.isInFix = true; 
+    }
+    else{
+      this.isInFix = false;
+    }
+  }
+
+  public void calculate() throws InvalidExpression{
+    View.setAnswer(Float.toString(Model.evaluate(View.getExpression(), isInFix)));
+  }
+  
+  
+  public Boolean getisInFix() {
+    return this.isInFix;
+  }
+
 }
