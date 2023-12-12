@@ -17,4 +17,16 @@ public class NumStack {
     Entry e = new Entry(f);
     numStack.push(e);
   }
+
+  public float pop() throws BadTypeException, EmptyStackException {
+    return numStack.pop().getValue();
+  }
+
+  public float top() throws BadTypeException, EmptyStackException {
+    return numStack.top().getValue();
+  }
+
+  public int size() {
+    return numStack.size();
+  }
 }

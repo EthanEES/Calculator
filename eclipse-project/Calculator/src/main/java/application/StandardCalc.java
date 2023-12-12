@@ -65,29 +65,29 @@ public class StandardCalc {
         }
 
         try {
-          if (values.opStack.size() > 0) {
-            while ((values.opStack.size() > 0)
-                && precedence.get(values.opStack.top().getSymbol()) >= precedence.get(operator)) { 
+          if (values.size() > 0) {
+            while ((values.size() > 0)
+                && precedence.get(values.top()) >= precedence.get(operator)) { 
               // While there is anoperator B of higher or equal precidence than A at the top 
               // of the stack...
-              result += " " + values.opStack.pop(); // ...pop B off the stack and append it to the
+              result += " " + values.pop(); // ...pop B off the stack and append it to the
               // output.
             }
           }
 
           if (operator == Symbol.LEFT_BRACKET) { // If the token is an opening bracket...
-            values.opStack.push(new Entry(operator)); // ...then push it onto the stack.
+            values.push(operator); // ...then push it onto the stack.
           
 
           } else if (operator == Symbol.RIGHT_BRACKET) { // if the operator is a right bracket...
-            while (values.opStack.top().getSymbol() != Symbol.LEFT_BRACKET) { // ... Pop operators
+            while (values.top() != Symbol.LEFT_BRACKET) { // ... Pop operators
               // off the stack and append them to the output, until the operator at the top of 
               // the stack is aopening bracket.
-              result += " " + values.opStack.pop();
+              result += " " + values.pop();
             }
-            values.opStack.pop(); // Discard the left bracket
+            values.pop(); // Discard the left bracket
           } else {
-            values.opStack.push(new Entry(operator)); // IF the token is an operator, not an opening
+            values.push(operator); // IF the token is an operator, not an opening
             // or closing bracket, push A onto stack.
           
 
@@ -100,9 +100,9 @@ public class StandardCalc {
 
     while (values.opStack.size() > 0) { // While there are still operator tokens in the stack...
       try {
-        result += " " + values.opStack.pop(); // ...pop the operator of the stack and append it to
+        result += " " + values.pop(); // ...pop the operator of the stack and append it to
         // the output
-      } catch (EmptyStackException e) {
+      } catch (BadTypeException | EmptyStackException e) {
         e.printStackTrace();
       }
     }

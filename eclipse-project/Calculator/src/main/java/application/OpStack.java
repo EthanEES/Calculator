@@ -17,4 +17,17 @@ public class OpStack {
     Entry e = new Entry(sym);
     opStack.push(e);
   }
+
+  public Symbol pop() throws BadTypeException, EmptyStackException {
+    return opStack.pop().getSymbol();
+  }
+
+  public Symbol top() throws BadTypeException, EmptyStackException {
+    return opStack.top().getSymbol();
+  }
+
+  public int size() {
+    return opStack.size();
+  }
+
 }

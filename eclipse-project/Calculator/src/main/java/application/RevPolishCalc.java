@@ -25,8 +25,8 @@ public class RevPolishCalc {
         numStack.push(next);
       } else {
         try {
-          float arg2 = numStack.numStack.pop().getValue();
-          float arg1 = numStack.numStack.pop().getValue();
+          float arg2 = numStack.pop();
+          float arg1 = numStack.pop();
           switch (reader.next()) {
             case "+":
               numStack.push(arg1 + arg2);
@@ -57,7 +57,7 @@ public class RevPolishCalc {
 
     float result = 0;
     try {
-      result = numStack.numStack.pop().getValue();
+      result = numStack.pop();
     } catch (BadTypeException | EmptyStackException e) {
       System.out.println("Error");
     }

@@ -17,4 +17,16 @@ public class StrStack {
     Entry e = new Entry(str);
     strStack.push(e);
   }
+
+  public String pop() throws BadTypeException, EmptyStackException {
+    return strStack.pop().getStr();
+  }
+
+  public String top() throws BadTypeException, EmptyStackException {
+    return strStack.top().getStr();
+  }
+
+  public int size() {
+    return strStack.size();
+  }
 }
