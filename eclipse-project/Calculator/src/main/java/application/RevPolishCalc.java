@@ -20,8 +20,8 @@ public class RevPolishCalc {
     Scanner reader = new Scanner(expr);
 
     while (reader.hasNext()) {
-      if (reader.hasNextInt()) {
-        int next = reader.nextInt();
+      if (reader.hasNextFloat()) {
+        float next = reader.nextFloat();
         numStack.push(next);
       } else {
         try {
